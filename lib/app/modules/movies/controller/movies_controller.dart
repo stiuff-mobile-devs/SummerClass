@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -17,6 +18,7 @@ class MoviesController extends GetxController {
 
   final ImagePicker picker = ImagePicker();
   final ValueNotifier<XFile?> imageNotifier = ValueNotifier<XFile?>(null);
+  final auth = FirebaseAuth.instance;
 
   @override
   void onInit() {
@@ -54,6 +56,7 @@ class MoviesController extends GetxController {
         description: movieForm['description']!,
         directors: movieForm['directors']!,
         synopsis: movieForm['synopsis']!,
+        createdBy: auth.currentUser?.uid ?? "",
         imageBase64: movieForm['imageBase64']!.isNotEmpty
           ? movieForm['imageBase64']
           : null,
